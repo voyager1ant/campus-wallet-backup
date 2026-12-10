@@ -1,0 +1,12 @@
+Student name / student ID: Zhanbolat Lesbay / S23068041
+RUN_ID: CWFB-IVANOV-RUN01
+Git repository: https://github.com/ТВОЙ_НИК/campus-wallet-backup
+Commit hash at test time: bed77ee4b99e4967654438b656e148cb136944af
+Endterm tag: endterm-pre-defense
+Host machine (OS, CPU, RAM): macOS 27.2.1, Apple M1, 16 GB
+Docker / Docker Compose version: Docker version 29.10.1, build c48360f / Docker Compose version v5.8.1
+MinIO endpoint: http://localhost:9000
+S3 bucket name: cwfb-ivanov-files
+Test time: 2026-12-10 12:49 +05
+Integration test result: 1 passed, 2 warnings in 1.53s
+Known limitations: single YugabyteDB node and single Docker host (no host-level fault tolerance); MinIO and DB are not committed atomically; backup and original live on the same MinIO server.
