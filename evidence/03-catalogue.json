@@ -1,0 +1,19 @@
+{
+    "file": {
+        "file_id": "921f8882-ca1c-4cff-9537-47a82cfcaeca",
+        "run_id": "CWFB-IVANOV-RUN01",
+        "owner_name": "student-a",
+        "original_name": "sample.txt",
+        "file_kind": "UPLOAD",
+        "transfer_id": null,
+        "sha256": "774b3d0d075868b29a9ec75d54b647dd472bef7beb95239937e10764a5fed832",
+        "size_bytes": 47,
+        "status": "BACKED_UP"
+    },
+    "backup_job": {
+        "status": "VERIFIED",
+        "worker_id": "worker-1",
+        "attempts": 1,
+        "last_error": null
+    }
+}

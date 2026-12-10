@@ -1,0 +1,2 @@
+backup-worker-1-1  | 2026-12-10 07:42:10,815 INFO starting worker=worker-1 run=CWFB-IVANOV-RUN01
+backup-worker-1-1  | 2026-12-10 07:43:15,730 INFO backup verified file=921f8882-ca1c-4cff-9537-47a82cfcaeca attempts=1
