@@ -1,0 +1,3 @@
+Deleted original object for the recovery exercise: originals/CWFB-IVANOV-RUN01/921f8882-ca1c-4cff-9537-47a82cfcaeca/sample.txt
+
+aws: [ERROR]: An error occurred (404) when calling the HeadObject operation: Not Found
