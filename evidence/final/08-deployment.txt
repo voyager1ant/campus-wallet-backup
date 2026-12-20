@@ -1,0 +1,301 @@
+
+================ B8 start 2026-12-21 04:12:52 +0500 ================
+tag final-release -> c641b995a8f9a0f9cf055d150279d86b6f3ad23b
+compose project: campus-wallet-backup
+BEFORE: 14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00
+
+================ clean checkout of final-release ================
+c641b99 B5-B7: lease recovery, Raft failure experiment, reconciliation and tests
+
+================ docker compose down (containers removed, named volumes kept - no -v!) ================
+ Container campus-wallet-backup-backup-worker-1-1 Stopping 
+ Container campus-wallet-backup-api-1 Stopping 
+ Container campus-wallet-backup-yb2-1 Stopping 
+ Container campus-wallet-backup-backup-worker-2-1 Stopping 
+ Container campus-wallet-backup-yb3-1 Stopping 
+ Container campus-wallet-backup-yb3-1 Stopped 
+ Container campus-wallet-backup-yb3-1 Removing 
+ Container campus-wallet-backup-yb2-1 Stopped 
+ Container campus-wallet-backup-yb2-1 Removing 
+ Container campus-wallet-backup-yb3-1 Removed 
+ Container campus-wallet-backup-yb2-1 Removed 
+ Container campus-wallet-backup-api-1 Stopped 
+ Container campus-wallet-backup-api-1 Removing 
+ Container campus-wallet-backup-api-1 Removed 
+ Container campus-wallet-backup-backup-worker-2-1 Stopped 
+ Container campus-wallet-backup-backup-worker-2-1 Removing 
+ Container campus-wallet-backup-backup-worker-2-1 Removed 
+ Container campus-wallet-backup-backup-worker-1-1 Stopped 
+ Container campus-wallet-backup-backup-worker-1-1 Removing 
+ Container campus-wallet-backup-backup-worker-1-1 Removed 
+ Container campus-wallet-backup-yb1-1 Stopping 
+ Container campus-wallet-backup-minio-1 Stopping 
+ Container campus-wallet-backup-minio-1 Stopped 
+ Container campus-wallet-backup-minio-1 Removing 
+ Container campus-wallet-backup-minio-1 Removed 
+ Container campus-wallet-backup-yb1-1 Stopped 
+ Container campus-wallet-backup-yb1-1 Removing 
+ Container campus-wallet-backup-yb1-1 Removed 
+ Network campus-wallet-backup_default Removing 
+ Network campus-wallet-backup_default Removed 
+local     campus-wallet-backup_minio-data
+local     campus-wallet-backup_yb1-data
+local     campus-wallet-backup_yb2-data
+local     campus-wallet-backup_yb3-data
+
+================ docker compose --profile cluster up -d --build (from the tag checkout) ================
+ Image campus-wallet-backup-backup-worker-1 Building 
+ Image campus-wallet-backup-backup-worker-2 Building 
+ Image campus-wallet-backup-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.49kB done
+#1 DONE 0.0s
+
+#2 [backup-worker-2 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 293B done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.3s
+
+#4 [backup-worker-1 internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [backup-worker-1 1/7] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#5 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.0s done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 68.54kB done
+#6 DONE 0.0s
+
+#7 [backup-worker-1 2/7] WORKDIR /service
+#7 CACHED
+
+#8 [backup-worker-1 3/7] COPY requirements.txt .
+#8 CACHED
+
+#9 [backup-worker-1 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [backup-worker-1 5/7] COPY app ./app
+#10 DONE 0.0s
+
+#11 [backup-worker-1 6/7] COPY scripts ./scripts
+#11 DONE 0.0s
+
+#12 [backup-worker-2 7/7] COPY tests ./tests
+#12 DONE 0.0s
+
+#13 [backup-worker-1] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:bb322ea7bd0b10cb32fe7440327dfc88af13212f285506e0bf08be6fe0774d92 0.0s done
+#13 exporting config sha256:816757d73907062b33f5f088f640e4f5f50d88fa77161c4985008d898290610a done
+#13 exporting attestation manifest sha256:ee58a9cee7c27fa0d62248d0e59dd0ea1372a06921ba1bf8f00458598c0dfc7a done
+#13 exporting manifest list sha256:00dcceb47f4d34913ca1f30e7ef583c78be2d6856caeefcefae04ab504e38261 done
+#13 naming to docker.io/library/campus-wallet-backup-backup-worker-1:latest done
+#13 unpacking to docker.io/library/campus-wallet-backup-backup-worker-1:latest 0.0s done
+#13 DONE 0.1s
+
+#14 [api] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:301ca5b6984e51c13f3733ad6149526d2ce1c0e1b6540951621a01d99fa63d6f done
+#14 exporting config sha256:6f74c47f227e58fe478fd01bda62f6e228f77091182f9ade966e2433cc1dffe9 done
+#14 exporting attestation manifest sha256:46b9041d1eac55947409d163c58ea324fc09e9591328c0f1e16010b5578ea2d6 done
+#14 exporting manifest list sha256:554e83e2f129843c6c78f574ae3e0b9364cbd2d541fc3b85b1149b0336d70c05 done
+#14 naming to docker.io/library/campus-wallet-backup-api:latest done
+#14 unpacking to docker.io/library/campus-wallet-backup-api:latest 0.0s done
+#14 DONE 0.1s
+
+#15 [backup-worker-2] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:d547fd434add587a9eb9a5841ca882e855592361e5e14375c656e30d6fb315a5 done
+#15 exporting config sha256:ae2d5032f8132a26eb9d003c6a4ca9bca0c36457d02f3d9ca6e88882a9adc9e9 done
+#15 exporting attestation manifest sha256:b50db3671eb93c958cf1f81e3ed667206b3885d54746273b6ddff368d78cf18a done
+#15 exporting manifest list sha256:3515fdc375e59b572334e2402f82ca1ea75487291d7fbf8f0ae57ca2b3d52960 done
+#15 naming to docker.io/library/campus-wallet-backup-backup-worker-2:latest done
+#15 unpacking to docker.io/library/campus-wallet-backup-backup-worker-2:latest 0.0s done
+#15 DONE 0.1s
+
+#16 [backup-worker-2] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [backup-worker-1] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image campus-wallet-backup-backup-worker-2 Built 
+ Image campus-wallet-backup-api Built 
+ Image campus-wallet-backup-backup-worker-1 Built 
+ Network campus-wallet-backup_default Creating 
+ Network campus-wallet-backup_default Created 
+ Container campus-wallet-backup-yb3-1 Creating 
+ Container campus-wallet-backup-minio-1 Creating 
+ Container campus-wallet-backup-yb2-1 Creating 
+ Container campus-wallet-backup-yb1-1 Creating 
+ Container campus-wallet-backup-yb3-1 Created 
+ Container campus-wallet-backup-yb1-1 Created 
+ Container campus-wallet-backup-minio-1 Created 
+ Container campus-wallet-backup-backup-worker-2-1 Creating 
+ Container campus-wallet-backup-backup-worker-1-1 Creating 
+ Container campus-wallet-backup-api-1 Creating 
+ Container campus-wallet-backup-yb2-1 Created 
+ Container campus-wallet-backup-backup-worker-2-1 Created 
+ Container campus-wallet-backup-backup-worker-1-1 Created 
+ Container campus-wallet-backup-api-1 Created 
+ Container campus-wallet-backup-yb3-1 Starting 
+ Container campus-wallet-backup-yb2-1 Starting 
+ Container campus-wallet-backup-yb1-1 Starting 
+ Container campus-wallet-backup-minio-1 Starting 
+ Container campus-wallet-backup-yb3-1 Started 
+ Container campus-wallet-backup-minio-1 Started 
+ Container campus-wallet-backup-yb1-1 Started 
+ Container campus-wallet-backup-api-1 Starting 
+ Container campus-wallet-backup-backup-worker-2-1 Starting 
+ Container campus-wallet-backup-backup-worker-1-1 Starting 
+ Container campus-wallet-backup-api-1 Started 
+ Container campus-wallet-backup-backup-worker-2-1 Started 
+ Container campus-wallet-backup-yb2-1 Started 
+ Container campus-wallet-backup-backup-worker-1-1 Started 
+{"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+ALIVE tservers: 0
+NAME                                     IMAGE                                           COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+campus-wallet-backup-api-1               campus-wallet-backup-api                        "uvicorn app.main:ap…"   api               13 minutes ago   Up 13 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+campus-wallet-backup-backup-worker-1-1   campus-wallet-backup-backup-worker-1            "python -m app.worker"   backup-worker-1   13 minutes ago   Up 13 minutes             8000/tcp
+campus-wallet-backup-backup-worker-2-1   campus-wallet-backup-backup-worker-2            "python -m app.worker"   backup-worker-2   13 minutes ago   Up 13 minutes             8000/tcp
+campus-wallet-backup-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-ent…"   minio             13 minutes ago   Up 13 minutes             0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+campus-wallet-backup-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb1               13 minutes ago   Up 13 minutes             0.0.0.0:5433->5433/tcp, [::]:5433->5433/tcp, 0.0.0.0:15433->15433/tcp, [::]:15433->15433/tcp
+campus-wallet-backup-yb2-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb2               13 minutes ago   Up 13 minutes             5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+campus-wallet-backup-yb3-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb3               13 minutes ago   Up 13 minutes             5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+AFTER:  14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00
+>> SUMMARY: B8 redeploy from tag final-release (c641b99): data before=[14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00] after=[14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00] identical=yes; services running=7
+
+================ SMOKE 1: health ================
+{"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
+
+================ SMOKE 2: transfer + receipt backup ================
+HTTP 201
+{
+    "transfer_id": "e71c241d-db5e-4785-9378-04a53b3bfed4",
+    "run_id": "CWFB-LESBAY-FINAL01",
+    "idempotency_key": "smoke-CWFB-LESBAY-FINAL01-1797809176",
+    "from_account": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+    "to_account": "3247f614-764f-410b-97db-d4cdb852de9a",
+    "amount": "1.00",
+    "status": "RECEIPT_PENDING",
+    "receipt": {
+        "file_id": "44a0ec11-fc8c-471e-be7f-18f9778d998b",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "wallet-service",
+        "original_name": "receipt-e71c241d-db5e-4785-9378-04a53b3bfed4.json",
+        "file_kind": "RECEIPT",
+        "transfer_id": "e71c241d-db5e-4785-9378-04a53b3bfed4",
+        "sha256": null,
+        "size_bytes": null,
+        "status": "PENDING"
+    }
+}
+[2026-12-21 04:26:17 +0500] file 44a0ec11-fc8c-471e-be7f-18f9778d998b -> PENDING None None None
+[2026-12-21 04:26:18 +0500] file 44a0ec11-fc8c-471e-be7f-18f9778d998b -> BACKED_UP VERIFIED worker-1 1
+
+================ SMOKE 3: upload -> verified backup -> delete original -> restore ================
+{"file_id":"61789562-f963-41a6-9d06-a056421e9f6a","sha256":"f41da12a063a6e5f0d0327d51084c05b614f2d2cc69e7770417e28dd1d5fcc9b","status":"UPLOADED","run_id":"CWFB-LESBAY-FINAL01"}
+[2026-12-21 04:26:18 +0500] file 61789562-f963-41a6-9d06-a056421e9f6a -> UPLOADED PENDING None 0
+[2026-12-21 04:26:20 +0500] file 61789562-f963-41a6-9d06-a056421e9f6a -> BACKED_UP VERIFIED worker-2 1
+Deleted original object for the recovery exercise: originals/CWFB-LESBAY-FINAL01/61789562-f963-41a6-9d06-a056421e9f6a/smoke-sample.txt
+aws: [ERROR]: An error occurred (404) when calling the HeadObject operation: Not Found
+{"file_id":"61789562-f963-41a6-9d06-a056421e9f6a","status":"RESTORED","restored_key":"restored/CWFB-LESBAY-FINAL01/61789562-f963-41a6-9d06-a056421e9f6a/smoke-sample.txt","sha256":"f41da12a063a6e5f0d0327d51084c05b614f2d2cc69e7770417e28dd1d5fcc9b"}
+f41da12a063a6e5f0d0327d51084c05b614f2d2cc69e7770417e28dd1d5fcc9b  /Users/user/campus-wallet-backup/evidence/final/smoke-sample.txt
+f41da12a063a6e5f0d0327d51084c05b614f2d2cc69e7770417e28dd1d5fcc9b  /Users/user/campus-wallet-backup/evidence/final/smoke-restored.txt
+RESTORE TEST PASSED
+
+================ log excerpts ================
+--- api
+api-1  | INFO:     192.168.65.1:30264 - "GET /files/44a0ec11-fc8c-471e-be7f-18f9778d998b HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:60692 - "GET /files/44a0ec11-fc8c-471e-be7f-18f9778d998b HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:55350 - "POST /files?owner_name=smoke HTTP/1.1" 201 Created
+api-1  | INFO:     192.168.65.1:62634 - "GET /files/61789562-f963-41a6-9d06-a056421e9f6a HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:45028 - "GET /files/61789562-f963-41a6-9d06-a056421e9f6a HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:48459 - "GET /files/61789562-f963-41a6-9d06-a056421e9f6a HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:46650 - "POST /files/61789562-f963-41a6-9d06-a056421e9f6a/restore HTTP/1.1" 200 OK
+api-1  | INFO:     192.168.65.1:25230 - "GET /files/61789562-f963-41a6-9d06-a056421e9f6a/download/restored HTTP/1.1" 200 OK
+--- backup-worker-1
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb2', port: '5433', hostaddr: '172.18.0.7': connection failed: connection to server at "172.18.0.7", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb3', port: '5433', hostaddr: '172.18.0.2': connection failed: connection to server at "172.18.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-20 23:13:04,994 INFO starting worker=worker-1 run=CWFB-LESBAY-FINAL01
+backup-worker-1-1  | 2026-12-20 23:26:17,290 INFO receipt generated transfer=e71c241d-db5e-4785-9378-04a53b3bfed4 sha256=150566ca10c9333e23dc4a8da8085e77eafea546d0aca994752fe6b77fff677b
+backup-worker-1-1  | 2026-12-20 23:26:17,507 INFO backup verified file=44a0ec11-fc8c-471e-be7f-18f9778d998b attempts=1
+--- backup-worker-2
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb2', port: '5433', hostaddr: '172.18.0.7': connection failed: connection to server at "172.18.0.7", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb3', port: '5433', hostaddr: '172.18.0.2': connection failed: connection to server at "172.18.0.2", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | 2026-12-20 23:13:04,864 INFO starting worker=worker-2 run=CWFB-LESBAY-FINAL01
+backup-worker-2-1  | 2026-12-20 23:26:17,337 INFO receipt generated transfer=e71c241d-db5e-4785-9378-04a53b3bfed4 sha256=150566ca10c9333e23dc4a8da8085e77eafea546d0aca994752fe6b77fff677b
+backup-worker-2-1  | 2026-12-20 23:26:19,732 INFO backup verified file=61789562-f963-41a6-9d06-a056421e9f6a attempts=1
+>> SUMMARY: B8 smoke: health={"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}; transfer HTTP 201, receipt BACKED_UP; upload/delete/restore: RESTORE TEST PASSED

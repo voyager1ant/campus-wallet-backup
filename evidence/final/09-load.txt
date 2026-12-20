@@ -1,0 +1,38 @@
+
+================ B9 start 2026-12-21 04:39:44 +0500 ================
+
+================ environment ================
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+CPU: Apple M1, cores 8, RAM 16 GB
+Docker 29.10.2
+Docker Compose version v5.8.1
+Docker VM: 8 CPUs, 8319705088 bytes
+WORKER_DELAY_SECONDS=0 LEASE_SECONDS=15  3 YB nodes, 2 workers
+client runs inside the api container (scripts/load_transfers.py), API_URL=http://localhost:8000
+api Up 26 minutes (healthy)
+backup-worker-1 Up 26 minutes
+backup-worker-2 Up 26 minutes
+minio Up 26 minutes
+yb1 Up 26 minutes
+yb2 Up 26 minutes
+yb3 Up 26 minutes
+[2026-12-21 04:39:44 +0500] level: REQUEST_COUNT=50 CONCURRENCY=1
+{'requests': 50, 'concurrency': 1, 'seconds': 6.56, 'requests_per_second': 7.62, 'median_ms': 129.39, 'p95_ms': 147.85, 'errors': 0}
+[2026-12-21 04:39:56 +0500] level: REQUEST_COUNT=50 CONCURRENCY=5
+{'requests': 50, 'concurrency': 5, 'seconds': 2.39, 'requests_per_second': 20.92, 'median_ms': 223.71, 'p95_ms': 307.23, 'errors': 0}
+[2026-12-21 04:40:04 +0500] level: REQUEST_COUNT=50 CONCURRENCY=10
+{'requests': 50, 'concurrency': 10, 'seconds': 2.95, 'requests_per_second': 16.93, 'median_ms': 447.92, 'p95_ms': 1172.16, 'errors': 0}
+concurrency  1:    7.62 req/s  median   129.39 ms  p95   147.85 ms  errors 0
+concurrency  5:   20.92 req/s  median   223.71 ms  p95   307.23 ms  errors 0
+concurrency 10:   16.93 req/s  median   447.92 ms  p95  1172.16 ms  errors 0
+wrote /Users/user/campus-wallet-backup/evidence/final/09-load.csv /Users/user/campus-wallet-backup/evidence/final/09-load-chart.svg
+campus-wallet-backup-api-1 cpu=0.08% mem=63.13MiB / 7.748GiB
+campus-wallet-backup-backup-worker-1-1 cpu=3.86% mem=47.96MiB / 7.748GiB
+campus-wallet-backup-backup-worker-2-1 cpu=3.71% mem=48.32MiB / 7.748GiB
+campus-wallet-backup-minio-1 cpu=2.87% mem=137MiB / 7.748GiB
+campus-wallet-backup-yb2-1 cpu=49.92% mem=860.6MiB / 7.748GiB
+campus-wallet-backup-yb1-1 cpu=136.98% mem=854.9MiB / 7.748GiB
+campus-wallet-backup-yb3-1 cpu=5.93% mem=786.1MiB / 7.748GiB
+>> SUMMARY: B9 load (50 req per level): {'requests': 50, 'concurrency': 1, 'seconds': 6.56, 'requests_per_second': 7.62, 'median_ms': 129.39, 'p95_ms': 147.85, 'errors': 0} {'requests': 50, 'concurrency': 5, 'seconds': 2.39, 'requests_per_second': 20.92, 'median_ms': 223.71, 'p95_ms': 307.23, 'errors': 0} {'requests': 50, 'concurrency': 10, 'seconds': 2.95, 'requests_per_second': 16.93, 'median_ms': 447.92, 'p95_ms': 1172.16, 'errors': 0} 

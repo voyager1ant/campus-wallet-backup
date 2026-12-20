@@ -11,3 +11,6 @@
 - [04:09:58] B6 recovery: probes 201=3/3; total balance before=51400.00 after=51400.00 (must be equal)
 - [04:11:45] B7 reconciliation: unbalanced transfers=0, transfers without ledger=0, negative balances=0, ledger net=0.00
 - [04:11:50] B7 tests: 7 passed in 5.35s
+- [04:26:16] B8 redeploy from tag final-release (c641b99): data before=[14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00] after=[14 accounts, 173 transfers, 346 ledger entries, 175 files, total balance 52560.00] identical=yes; services running=7
+- [04:26:21] B8 smoke: health={"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}; transfer HTTP 201, receipt BACKED_UP; upload/delete/restore: RESTORE TEST PASSED
+- [04:40:14] B9 load (50 req per level): {'requests': 50, 'concurrency': 1, 'seconds': 6.56, 'requests_per_second': 7.62, 'median_ms': 129.39, 'p95_ms': 147.85, 'errors': 0} {'requests': 50, 'concurrency': 5, 'seconds': 2.39, 'requests_per_second': 20.92, 'median_ms': 223.71, 'p95_ms': 307.23, 'errors': 0} {'requests': 50, 'concurrency': 10, 'seconds': 2.95, 'requests_per_second': 16.93, 'median_ms': 447.92, 'p95_ms': 1172.16, 'errors': 0} 

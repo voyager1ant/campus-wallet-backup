@@ -1,0 +1,7 @@
+campus-wallet-backup-api-1 cpu=0.08% mem=63.13MiB / 7.748GiB
+campus-wallet-backup-backup-worker-1-1 cpu=3.86% mem=47.96MiB / 7.748GiB
+campus-wallet-backup-backup-worker-2-1 cpu=3.71% mem=48.32MiB / 7.748GiB
+campus-wallet-backup-minio-1 cpu=2.87% mem=137MiB / 7.748GiB
+campus-wallet-backup-yb2-1 cpu=49.92% mem=860.6MiB / 7.748GiB
+campus-wallet-backup-yb1-1 cpu=136.98% mem=854.9MiB / 7.748GiB
+campus-wallet-backup-yb3-1 cpu=5.93% mem=786.1MiB / 7.748GiB
