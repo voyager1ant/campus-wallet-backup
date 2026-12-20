@@ -90,3 +90,17 @@ def test_upload_backup_loss_and_restore():
     downloaded = client.get(f"/files/{file_id}/download/restored")
     assert downloaded.content == content
     assert hashlib.sha256(downloaded.content).hexdigest() == response.json()["sha256"]
+
+
+def test_concurrent_last_balance_cannot_overdraw(wallet):
+    """Two different keys race for the last 100 credits: exactly one 80.00 transfer posts."""
+    from concurrent.futures import ThreadPoolExecutor
+    _, receiver = wallet
+    poor = account("race-poor", 100)
+    other = account("race-receiver", 0)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(transfer, poor, target, "80.00") for target in (receiver, other)]
+        codes = sorted(f.result().status_code for f in futures)
+    assert codes == [201, 409], codes
+    balances = {a["account_id"]: a["balance"] for a in client.get("/accounts").json()}
+    assert balances[poor] == "20.00"

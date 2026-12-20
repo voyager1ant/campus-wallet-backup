@@ -1,12 +1,13 @@
 import io
 import json
+import time
 import uuid
 from contextlib import asynccontextmanager
 from decimal import Decimal
 
 import psycopg
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .config import settings
@@ -102,6 +103,17 @@ def list_accounts():
         return [{"account_id": str(r["account_id"]), "owner_name": r["owner_name"],
                  "balance": money(r["balance"])} for r in cur.fetchall()]
 
+# Errors that mean "another transaction touched the same rows first".
+# The whole transaction has already been rolled back, so it is safe to run it again;
+# the Idempotency-Key guarantees that a retry can never post the transfer twice.
+TRANSIENT_DB_ERRORS = (
+    psycopg.errors.SerializationFailure,   # SQLSTATE 40001 (YugabyteDB conflict / restart)
+    psycopg.errors.DeadlockDetected,       # SQLSTATE 40P01
+    psycopg.errors.LockNotAvailable,       # SQLSTATE 55P03
+)
+TRANSFER_ATTEMPTS = 5
+
+
 @app.post("/transfers", status_code=201)
 def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-Key"),
              x_admin_token: str | None = Header(default=None)):
@@ -111,14 +123,33 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
     if not 3 <= len(idempotency_key) <= 100:
         raise HTTPException(422, "Idempotency-Key must contain 3–100 characters")
 
+    for attempt in range(1, TRANSFER_ATTEMPTS + 1):
+        try:
+            return transfer_once(body, idempotency_key)
+        except TRANSIENT_DB_ERRORS:
+            if attempt == TRANSFER_ATTEMPTS:
+                raise HTTPException(503, "Transfer conflicted repeatedly; "
+                                         "retry with the same Idempotency-Key")
+            time.sleep(0.05 * attempt)
+
+
+def existing_transfer_response(cur, existing):
+    """Idempotent replay: same transfer, HTTP 200 (not 201), nothing is posted again."""
+    cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
+    return JSONResponse(public_transfer(existing, cur.fetchone()), status_code=200)
+
+
+def transfer_once(body: TransferIn, idempotency_key: str):
+    """One database transaction: lock, check, two balance updates, transfer row,
+    two ledger entries and the pending receipt row commit together or not at all."""
     with connect() as conn, conn.cursor() as cur:
         cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
                     (settings.run_id, idempotency_key))
         existing = cur.fetchone()
         if existing:
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
+            return existing_transfer_response(cur, existing)
 
+        # Lock both rows in a consistent order (by account_id) to avoid deadlocks.
         cur.execute("SELECT * FROM accounts WHERE account_id IN (%s,%s) AND run_id=%s "
                     "ORDER BY account_id FOR UPDATE",
                     (body.from_account, body.to_account, settings.run_id))
@@ -157,13 +188,12 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
             )
             conn.commit()
         except psycopg.errors.UniqueViolation:
+            # Two requests with the same key raced: the other one committed first.
             conn.rollback()
             cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
                         (settings.run_id, idempotency_key))
-            existing = cur.fetchone()
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
-        return get_transfer_with_receipt(transfer_id)
+            return existing_transfer_response(cur, cur.fetchone())
+    return get_transfer_with_receipt(transfer_id)
 
 @app.get("/transfers/{transfer_id}")
 def read_transfer(transfer_id: uuid.UUID):
