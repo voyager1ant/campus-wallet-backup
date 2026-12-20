@@ -1,0 +1,48 @@
+
+================ B7 start 2026-12-21 04:11:43 +0500 ================
+
+================ total balance per run ================
+       run_id        | accounts | total_balance 
+---------------------+----------+---------------
+ CWFB-LESBAY-FINAL01 |        9 |      51400.00
+(1 row)
+
+
+================ negative balances (must be 0) ================
+0
+
+================ transfers that are NOT exactly one DEBIT + one CREDIT of equal amount (must return 0 rows) ================
+ transfer_id | entries | debits | credits | net 
+-------------+---------+--------+---------+-----
+(0 rows)
+
+
+================ ledger vs balances: sum(CREDIT)-sum(DEBIT) over all ledger entries (must be 0) ================
+0.00
+
+================ receipts and backup jobs by status ================
+ transfer_status | receipt_status | count 
+-----------------+----------------+-------
+ RECEIPT_READY   | BACKED_UP      |   169
+(1 row)
+
+  status  | count 
+----------+-------
+ VERIFIED |   173
+(1 row)
+
+>> SUMMARY: B7 reconciliation: unbalanced transfers=0, transfers without ledger=0, negative balances=0, ledger net=0.00
+
+================ integration suite ================
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_integration.py::test_health
+PASSED tests/test_integration.py::test_wallet_transfer_and_idempotency
+PASSED tests/test_integration.py::test_two_ledger_entries
+PASSED tests/test_integration.py::test_insufficient_balance
+PASSED tests/test_integration.py::test_receipt_is_backed_up
+PASSED tests/test_integration.py::test_upload_backup_loss_and_restore
+PASSED tests/test_integration.py::test_concurrent_last_balance_cannot_overdraw
+7 passed in 5.35s
+>> SUMMARY: B7 tests: 7 passed in 5.35s

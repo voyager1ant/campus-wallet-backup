@@ -1,0 +1,11 @@
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_integration.py::test_health
+PASSED tests/test_integration.py::test_wallet_transfer_and_idempotency
+PASSED tests/test_integration.py::test_two_ledger_entries
+PASSED tests/test_integration.py::test_insufficient_balance
+PASSED tests/test_integration.py::test_receipt_is_backed_up
+PASSED tests/test_integration.py::test_upload_backup_loss_and_restore
+PASSED tests/test_integration.py::test_concurrent_last_balance_cannot_overdraw
+7 passed in 5.35s

@@ -11,3 +11,19 @@
 [2026-12-21 03:58:00 +0500] firing both requests now
 [2026-12-21 03:58:01 +0500] firing both requests now
 [2026-12-21 03:58:01 +0500] firing both requests now
+[2026-12-21 04:02:54 +0500] Recreating both workers with WORKER_DELAY_SECONDS=10 LEASE_SECONDS=15
+[2026-12-21 04:03:05 +0500] Pausing worker-2 so that worker-1 is the one that claims the new job
+[2026-12-21 04:03:09 +0500] Waiting until the job is RUNNING with worker-1
+[2026-12-21 04:03:11 +0500] CRASH: stopping backup-worker-1 with no grace period while it holds the lease
+[2026-12-21 04:03:12 +0500] Starting worker-2 (it may only claim the job after lease_until has passed)
+[2026-12-21 04:03:38 +0500] Restoring normal settings (WORKER_DELAY_SECONDS=0) and restarting both workers
+[2026-12-21 04:07:42 +0500] starting background workload: 150 transfers, concurrency 5
+[2026-12-21 04:07:45 +0500] STOP yb2
+[2026-12-21 04:08:14 +0500] workload finished:
+[2026-12-21 04:08:22 +0500] START yb2
+[2026-12-21 04:08:22 +0500] yb2 back, ALIVE=3
+[2026-12-21 04:08:43 +0500] STOP yb2 yb3
+[2026-12-21 04:09:20 +0500] health during quorum loss:
+[2026-12-21 04:09:20 +0500] SQL on yb1 during quorum loss (8 s timeout):
+[2026-12-21 04:09:28 +0500] START yb2 yb3
+[2026-12-21 04:09:29 +0500] cluster back, ALIVE=3

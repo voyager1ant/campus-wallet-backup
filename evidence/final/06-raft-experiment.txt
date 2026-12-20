@@ -1,0 +1,192 @@
+
+================ B6 start 2026-12-21 04:07:40 +0500 ================
+LOAD_SENDER=20693773-542e-446f-a800-6d71a811e6d0 LOAD_RECEIVER=af86b258-f249-4d97-bfc1-723bac584c3a
+
+================ container IPs (to read Leader-IP columns) ================
+yb1 172.18.0.2
+yb2 172.18.0.8
+yb3 172.18.0.7
+total balance before: 51400.00   transfers before: 4
+
+================ BEFORE: tablet servers, masters, per-tablet leaders ================
+Tablet Server UUID               RPC Host/Port Heartbeat delay Status   Reads/s  Writes/s Uptime   SST total size  SST uncomp size SST #files      Memory   Broadcast Host/Port 
+faf703a7621644fb85e5e0d3c5a05dbc yb1:9100 0.24s           ALIVE    0.00     0.00     2240     1.29 MB         11.92 MB        6               89.65 MB yb1:9100
+45487554af70403680ad3709bf424d49 yb2:9100 0.24s           ALIVE    0.20     0.00     1218     1.22 MB         11.85 MB        5               72.59 MB yb2:9100
+991cb3a474dc43cf878b457b1737faa3 yb3:9100 0.24s           ALIVE    2.80     0.80     1223     1.29 MB         11.92 MB        6               69.87 MB yb3:9100
+Master UUID                      	RPC Host/Port        	State    	Role 	Broadcast Host/Port 
+8decd80c41844d8487da742de146547f 	yb1:7100             	ALIVE    	LEADER 	yb1:7100            
+a9af1a4be57543188c23bf91a81029e0 	yb3:7100             	ALIVE    	FOLLOWER 	yb3:7100            
+5917d4c9c74e46aca86d833130b5bbb3 	yb2:7100             	ALIVE    	FOLLOWER 	yb2:7100            
+--- accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+298df843d79048da9d7fc86745dc0b8e 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	991cb3a474dc43cf878b457b1737faa3
+--- transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+d141747433ab4d1aa48b3c7acf542ffe 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+4c4b9bc760654c3994c38cb3c3d58984 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- replicas of accounts tablet 298df843d79048da9d7fc86745dc0b8e
+Server UUID                      	RPC Host/Port        	Role
+faf703a7621644fb85e5e0d3c5a05dbc 	yb1:9100             	FOLLOWER
+991cb3a474dc43cf878b457b1737faa3 	yb3:9100             	LEADER
+45487554af70403680ad3709bf424d49 	yb2:9100             	FOLLOWER
+
+================ PHASE 1: stop yb2 during a running workload ================
+[2026-12-21 04:07:42 +0500] starting background workload: 150 transfers, concurrency 5
+[2026-12-21 04:07:45 +0500] STOP yb2
+ Container campus-wallet-backup-yb2-1 Stopping 
+ Container campus-wallet-backup-yb2-1 Stopped 
+04:08:00,one-down,1,201,15.155687,one-down-CWFB-LESBAY-FINAL01-1-1797808065
+04:08:01,one-down,2,201,0.237123,one-down-CWFB-LESBAY-FINAL01-2-1797808081
+04:08:03,one-down,3,201,0.243353,one-down-CWFB-LESBAY-FINAL01-3-1797808082
+04:08:04,one-down,4,201,0.183726,one-down-CWFB-LESBAY-FINAL01-4-1797808084
+04:08:05,one-down,5,201,0.185030,one-down-CWFB-LESBAY-FINAL01-5-1797808085
+04:08:06,one-down,6,201,0.144663,one-down-CWFB-LESBAY-FINAL01-6-1797808086
+04:08:07,one-down,7,201,0.136863,one-down-CWFB-LESBAY-FINAL01-7-1797808087
+04:08:09,one-down,8,201,0.126974,one-down-CWFB-LESBAY-FINAL01-8-1797808088
+04:08:10,one-down,9,201,0.127112,one-down-CWFB-LESBAY-FINAL01-9-1797808090
+04:08:11,one-down,10,201,0.123597,one-down-CWFB-LESBAY-FINAL01-10-1797808091
+04:08:12,one-down,11,201,0.129136,one-down-CWFB-LESBAY-FINAL01-11-1797808092
+04:08:13,one-down,12,201,0.141067,one-down-CWFB-LESBAY-FINAL01-12-1797808093
+[2026-12-21 04:08:14 +0500] workload finished:
+{'requests': 150, 'concurrency': 5, 'seconds': 22.1, 'requests_per_second': 6.79, 'median_ms': 221.38, 'p95_ms': 394.01, 'errors': 0}
+
+================ AFTER yb2 stop: membership and leaders ================
+Tablet Server UUID               RPC Host/Port Heartbeat delay Status   Reads/s  Writes/s Uptime   SST total size  SST uncomp size SST #files      Memory   Broadcast Host/Port 
+faf703a7621644fb85e5e0d3c5a05dbc yb1:9100 0.01s           ALIVE    104.36   36.99    2276     1.29 MB         11.92 MB        6               115.82 MB yb1:9100
+45487554af70403680ad3709bf424d49 yb2:9100 34.88s          ALIVE    16.39    41.97    1223     1.22 MB         11.85 MB        5               74.52 MB yb2:9100
+991cb3a474dc43cf878b457b1737faa3 yb3:9100 0.01s           ALIVE    82.57    30.39    1259     1.29 MB         11.92 MB        6               75.13 MB yb3:9100
+Master UUID                      	RPC Host/Port        	State    	Role 	Broadcast Host/Port 
+8decd80c41844d8487da742de146547f 	yb1:7100             	ALIVE    	LEADER 	yb1:7100            
+a9af1a4be57543188c23bf91a81029e0 	yb3:7100             	ALIVE    	FOLLOWER 	yb3:7100            
+5917d4c9c74e46aca86d833130b5bbb3 	yb2:7100             	TIMED_OUT 	UNKNOWN 	N/A                 
+ host | node_type 
+------+-----------
+ yb1  | primary
+ yb2  | primary
+ yb3  | primary
+(3 rows)
+
+--- accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+298df843d79048da9d7fc86745dc0b8e 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	991cb3a474dc43cf878b457b1737faa3
+--- transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+d141747433ab4d1aa48b3c7acf542ffe 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+4c4b9bc760654c3994c38cb3c3d58984 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- replicas of accounts tablet 298df843d79048da9d7fc86745dc0b8e
+Server UUID                      	RPC Host/Port        	Role
+faf703a7621644fb85e5e0d3c5a05dbc 	yb1:9100             	FOLLOWER
+991cb3a474dc43cf878b457b1737faa3 	yb3:9100             	LEADER
+45487554af70403680ad3709bf424d49 	yb2:9100             	FOLLOWER
+{"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
+
+================ PHASE 2: recover yb2 ================
+[2026-12-21 04:08:22 +0500] START yb2
+ Container campus-wallet-backup-yb2-1 Starting 
+ Container campus-wallet-backup-yb2-1 Started 
+ALIVE tservers: 3
+[2026-12-21 04:08:22 +0500] yb2 back, ALIVE=3
+{"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
+--- accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+298df843d79048da9d7fc86745dc0b8e 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	991cb3a474dc43cf878b457b1737faa3
+--- transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+d141747433ab4d1aa48b3c7acf542ffe 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+4c4b9bc760654c3994c38cb3c3d58984 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+total balance after phase 2: 51400.00
+
+================ PHASE 3: stop yb2 AND yb3 (majority of RF3 lost) ================
+[2026-12-21 04:08:43 +0500] STOP yb2 yb3
+ Container campus-wallet-backup-yb3-1 Stopping 
+ Container campus-wallet-backup-yb2-1 Stopping 
+ Container campus-wallet-backup-yb3-1 Stopped 
+ Container campus-wallet-backup-yb2-1 Stopped 
+04:08:59,two-down,1,000,12.001179,two-down-CWFB-LESBAY-FINAL01-1-1797808127
+04:09:12,two-down,2,000,12.005917,two-down-CWFB-LESBAY-FINAL01-2-1797808140
+04:09:16,two-down,3,500,2.855422,two-down-CWFB-LESBAY-FINAL01-3-1797808153
+04:09:17,two-down,4,500,0.018237,two-down-CWFB-LESBAY-FINAL01-4-1797808157
+04:09:18,two-down,5,500,0.020277,two-down-CWFB-LESBAY-FINAL01-5-1797808158
+04:09:19,two-down,6,500,0.019809,two-down-CWFB-LESBAY-FINAL01-6-1797808159
+[2026-12-21 04:09:20 +0500] health during quorum loss:
+{"detail":"Dependency unavailable: OperationalError"} HTTP 503
+[2026-12-21 04:09:20 +0500] SQL on yb1 during quorum loss (8 s timeout):
+ysqlsh: error: connection to server at "yb1" (172.18.0.2), port 5433 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+Timed out (yb/rpc/outbound_call.cc:903): Unable to establish connection to leader master at [yb1:7100]. Please verify the addresses and check if server is up, or if you're missing --certs_dir_name.
+
+: Could not locate the leader master: Call timed out before sending
+
+================ PHASE 4: recover yb2 and yb3 ================
+[2026-12-21 04:09:28 +0500] START yb2 yb3
+./scripts/final/common.sh: line 18: 14352 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && echo "(stopped after ${s}s: no answer)" ) 1>&2
+ Container campus-wallet-backup-yb3-1 Starting 
+ Container campus-wallet-backup-yb2-1 Starting 
+ Container campus-wallet-backup-yb3-1 Started 
+ Container campus-wallet-backup-yb2-1 Started 
+ALIVE tservers: 3
+[2026-12-21 04:09:29 +0500] cluster back, ALIVE=3
+{"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
+04:09:33,recovered,1,201,0.299658,recovered-CWFB-LESBAY-FINAL01-1-1797808172
+04:09:34,recovered,2,201,0.123918,recovered-CWFB-LESBAY-FINAL01-2-1797808174
+04:09:35,recovered,3,201,0.162961,recovered-CWFB-LESBAY-FINAL01-3-1797808175
+
+================ AFTER recovery: membership and leaders ================
+Tablet Server UUID               RPC Host/Port Heartbeat delay Status   Reads/s  Writes/s Uptime   SST total size  SST uncomp size SST #files      Memory   Broadcast Host/Port 
+faf703a7621644fb85e5e0d3c5a05dbc yb1:9100 0.06s           ALIVE    1.60     0.00     2374     1.29 MB         11.92 MB        6               126.42 MB yb1:9100
+45487554af70403680ad3709bf424d49 yb2:9100 0.06s           ALIVE    0.20     0.60     25       1.22 MB         11.85 MB        5               74.87 MB yb2:9100
+991cb3a474dc43cf878b457b1737faa3 yb3:9100 0.06s           ALIVE    0.00     0.00     25       1.29 MB         11.92 MB        6               67.81 MB yb3:9100
+Master UUID                      	RPC Host/Port        	State    	Role 	Broadcast Host/Port 
+8decd80c41844d8487da742de146547f 	yb1:7100             	ALIVE    	LEADER 	yb1:7100            
+a9af1a4be57543188c23bf91a81029e0 	yb3:7100             	ALIVE    	FOLLOWER 	yb3:7100            
+5917d4c9c74e46aca86d833130b5bbb3 	yb2:7100             	ALIVE    	FOLLOWER 	yb2:7100            
+--- accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+298df843d79048da9d7fc86745dc0b8e 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	faf703a7621644fb85e5e0d3c5a05dbc
+--- transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+d141747433ab4d1aa48b3c7acf542ffe 	hash_split: [0x0000, 0xFFFF]                             	yb2:9100        	45487554af70403680ad3709bf424d49
+--- ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+4c4b9bc760654c3994c38cb3c3d58984 	hash_split: [0x0000, 0xFFFF]                             	yb2:9100        	45487554af70403680ad3709bf424d49
+
+================ Which of the quorum-loss requests were committed later? (ambiguous outcomes) ================
+ idempotency_key | created_at 
+-----------------+------------
+(0 rows)
+
+total balance: before=51400.00 after-phase2=51400.00 after-all=51400.00
+transfers: before phase3=166 after recovery=169
+
+================ probe results (time,phase,i,http_code,seconds) ================
+time,phase,i,http_code,seconds,idempotency_key
+04:08:00,one-down,1,201,15.155687,one-down-CWFB-LESBAY-FINAL01-1-1797808065
+04:08:01,one-down,2,201,0.237123,one-down-CWFB-LESBAY-FINAL01-2-1797808081
+04:08:03,one-down,3,201,0.243353,one-down-CWFB-LESBAY-FINAL01-3-1797808082
+04:08:04,one-down,4,201,0.183726,one-down-CWFB-LESBAY-FINAL01-4-1797808084
+04:08:05,one-down,5,201,0.185030,one-down-CWFB-LESBAY-FINAL01-5-1797808085
+04:08:06,one-down,6,201,0.144663,one-down-CWFB-LESBAY-FINAL01-6-1797808086
+04:08:07,one-down,7,201,0.136863,one-down-CWFB-LESBAY-FINAL01-7-1797808087
+04:08:09,one-down,8,201,0.126974,one-down-CWFB-LESBAY-FINAL01-8-1797808088
+04:08:10,one-down,9,201,0.127112,one-down-CWFB-LESBAY-FINAL01-9-1797808090
+04:08:11,one-down,10,201,0.123597,one-down-CWFB-LESBAY-FINAL01-10-1797808091
+04:08:12,one-down,11,201,0.129136,one-down-CWFB-LESBAY-FINAL01-11-1797808092
+04:08:13,one-down,12,201,0.141067,one-down-CWFB-LESBAY-FINAL01-12-1797808093
+04:08:59,two-down,1,000,12.001179,two-down-CWFB-LESBAY-FINAL01-1-1797808127
+04:09:12,two-down,2,000,12.005917,two-down-CWFB-LESBAY-FINAL01-2-1797808140
+04:09:16,two-down,3,500,2.855422,two-down-CWFB-LESBAY-FINAL01-3-1797808153
+04:09:17,two-down,4,500,0.018237,two-down-CWFB-LESBAY-FINAL01-4-1797808157
+04:09:18,two-down,5,500,0.020277,two-down-CWFB-LESBAY-FINAL01-5-1797808158
+04:09:19,two-down,6,500,0.019809,two-down-CWFB-LESBAY-FINAL01-6-1797808159
+04:09:33,recovered,1,201,0.299658,recovered-CWFB-LESBAY-FINAL01-1-1797808172
+04:09:34,recovered,2,201,0.123918,recovered-CWFB-LESBAY-FINAL01-2-1797808174
+04:09:35,recovered,3,201,0.162961,recovered-CWFB-LESBAY-FINAL01-3-1797808175
+>> SUMMARY: B6 one node down (yb2): workload {'requests': 150, 'concurrency': 5, 'seconds': 22.1, 'requests_per_second': 6.79, 'median_ms': 221.38, 'p95_ms': 394.01, 'errors': 0}; probes 201=12/12, max probe latency 15.155687s
+>> SUMMARY: B6 two nodes down (yb2+yb3): probes 201=0/6 (codes:  2 000; 4 500;), later found committed in DB: 0
+>> SUMMARY: B6 recovery: probes 201=3/3; total balance before=51400.00 after=51400.00 (must be equal)

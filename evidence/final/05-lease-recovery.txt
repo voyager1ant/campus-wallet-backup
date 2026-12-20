@@ -1,0 +1,97 @@
+
+================ B5 start 2026-12-21 04:02:54 +0500 ================
+[2026-12-21 04:02:54 +0500] Recreating both workers with WORKER_DELAY_SECONDS=10 LEASE_SECONDS=15
+ Container campus-wallet-backup-yb1-1 Running 
+ Container campus-wallet-backup-minio-1 Running 
+ Container campus-wallet-backup-backup-worker-2-1 Recreate 
+ Container campus-wallet-backup-backup-worker-1-1 Recreate 
+ Container campus-wallet-backup-backup-worker-1-1 Recreated 
+ Container campus-wallet-backup-backup-worker-2-1 Recreated 
+ Container campus-wallet-backup-backup-worker-2-1 Starting 
+ Container campus-wallet-backup-backup-worker-1-1 Starting 
+ Container campus-wallet-backup-backup-worker-2-1 Started 
+ Container campus-wallet-backup-backup-worker-1-1 Started 
+[2026-12-21 04:03:05 +0500] Pausing worker-2 so that worker-1 is the one that claims the new job
+ Container campus-wallet-backup-backup-worker-2-1 Stopping 
+ Container campus-wallet-backup-backup-worker-2-1 Stopped 
+{"file_id":"48a6dd3e-61a7-47d4-9686-5fe7528cdf5a","sha256":"cc92dccd985d7db72efef5f152a0b89f183be87a0435020f892e7b1d065c3720","status":"UPLOADED","run_id":"CWFB-LESBAY-FINAL01"}
+[2026-12-21 04:03:09 +0500] Waiting until the job is RUNNING with worker-1
+04:03:09 PENDING -
+04:03:10 PENDING -
+04:03:11 RUNNING worker-1
+   now    | status  | worker_id | attempts | lease_until 
+----------+---------+-----------+----------+-------------
+ 23:03:11 | RUNNING | worker-1  |        1 | 23:03:26
+(1 row)
+
+[2026-12-21 04:03:11 +0500] CRASH: stopping backup-worker-1 with no grace period while it holds the lease
+ Container campus-wallet-backup-backup-worker-1-1 Stopping 
+ Container campus-wallet-backup-backup-worker-1-1 Stopped 
+   now    | status  | worker_id | attempts | lease_until 
+----------+---------+-----------+----------+-------------
+ 23:03:12 | RUNNING | worker-1  |        1 | 23:03:26
+(1 row)
+
+[2026-12-21 04:03:12 +0500] Starting worker-2 (it may only claim the job after lease_until has passed)
+ Container campus-wallet-backup-backup-worker-2-1 Starting 
+ Container campus-wallet-backup-backup-worker-2-1 Started 
+23:03:12  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:14  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:16  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:19  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:21  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:23  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:26  RUNNING  worker-1  attempts=1  lease_until=23:03:26
+23:03:28  RUNNING  worker-2  attempts=2  lease_until=23:03:42
+23:03:30  RUNNING  worker-2  attempts=2  lease_until=23:03:42
+23:03:33  RUNNING  worker-2  attempts=2  lease_until=23:03:42
+23:03:35  RUNNING  worker-2  attempts=2  lease_until=23:03:42
+23:03:37  VERIFIED  worker-2  attempts=2  lease_until=-
+
+================ final job row ================
+                job_id                |  status  | worker_id | attempts | last_error 
+--------------------------------------+----------+-----------+----------+------------
+ 60856739-c45f-46b3-803e-0dbaaa9c1d14 | VERIFIED | worker-2  |        2 | 
+(1 row)
+
+
+================ catalogue ================
+{
+    "file": {
+        "file_id": "48a6dd3e-61a7-47d4-9686-5fe7528cdf5a",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "lease-test",
+        "original_name": "lease-sample.txt",
+        "file_kind": "UPLOAD",
+        "transfer_id": null,
+        "sha256": "cc92dccd985d7db72efef5f152a0b89f183be87a0435020f892e7b1d065c3720",
+        "size_bytes": 77,
+        "status": "BACKED_UP"
+    },
+    "backup_job": {
+        "status": "VERIFIED",
+        "worker_id": "worker-2",
+        "attempts": 2,
+        "last_error": null
+    }
+}
+
+================ worker-2 log ================
+backup-worker-2-1  | 2026-12-20 23:02:57,963 INFO starting worker=worker-2 run=CWFB-LESBAY-FINAL01
+backup-worker-2-1  | 2026-12-20 23:03:12,439 INFO starting worker=worker-2 run=CWFB-LESBAY-FINAL01
+backup-worker-2-1  | 2026-12-20 23:03:37,767 INFO backup verified file=48a6dd3e-61a7-47d4-9686-5fe7528cdf5a attempts=2
+
+================ worker-1 log (last lines before the crash) ================
+backup-worker-1-1  | 2026-12-20 23:02:58,011 INFO starting worker=worker-1 run=CWFB-LESBAY-FINAL01
+[2026-12-21 04:03:38 +0500] Restoring normal settings (WORKER_DELAY_SECONDS=0) and restarting both workers
+ Container campus-wallet-backup-minio-1 Running 
+ Container campus-wallet-backup-yb1-1 Running 
+ Container campus-wallet-backup-backup-worker-1-1 Recreate 
+ Container campus-wallet-backup-backup-worker-2-1 Recreate 
+ Container campus-wallet-backup-backup-worker-1-1 Recreated 
+ Container campus-wallet-backup-backup-worker-2-1 Recreated 
+ Container campus-wallet-backup-backup-worker-2-1 Starting 
+ Container campus-wallet-backup-backup-worker-1-1 Starting 
+ Container campus-wallet-backup-backup-worker-2-1 Started 
+ Container campus-wallet-backup-backup-worker-1-1 Started 
+>> SUMMARY: B5 lease: job for file 48a6dd3e-61a7-47d4-9686-5fe7528cdf5a claimed by worker-1, worker-1 stopped mid-job, final state: VERIFIED by worker-2, attempts=2
