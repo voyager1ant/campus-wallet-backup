@@ -1,0 +1,80 @@
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'
+yb3-1  | Traceback (most recent call last):
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 12731, in <module>
+yb3-1  |     ControlScript().run()
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 10407, in run
+yb3-1  |     self.validate_and_set_parent_configs(args)
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8406, in validate_and_set_parent_configs
+yb3-1  |     self.configs = self.handle_config_files(args, conf_dir, self.conf_file, base_dir)
+yb3-1  |                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'
+yb3-1  | Traceback (most recent call last):
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 12731, in <module>
+yb3-1  |     ControlScript().run()
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 10407, in run
+yb3-1  |     self.validate_and_set_parent_configs(args)
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8406, in validate_and_set_parent_configs
+yb3-1  |     self.configs = self.handle_config_files(args, conf_dir, self.conf_file, base_dir)
+yb3-1  |                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'
+yb3-1  | Traceback (most recent call last):
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 12731, in <module>
+yb3-1  |     ControlScript().run()
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 10407, in run
+yb3-1  |     self.validate_and_set_parent_configs(args)
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8406, in validate_and_set_parent_configs
+yb3-1  |     self.configs = self.handle_config_files(args, conf_dir, self.conf_file, base_dir)
+yb3-1  |                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'
+yb3-1  | Traceback (most recent call last):
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 12731, in <module>
+yb3-1  |     ControlScript().run()
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 10407, in run
+yb3-1  |     self.validate_and_set_parent_configs(args)
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8406, in validate_and_set_parent_configs
+yb3-1  |     self.configs = self.handle_config_files(args, conf_dir, self.conf_file, base_dir)
+yb3-1  |                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'
+yb3-1  | Traceback (most recent call last):
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 12731, in <module>
+yb3-1  |     ControlScript().run()
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 10407, in run
+yb3-1  |     self.validate_and_set_parent_configs(args)
+yb3-1  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8406, in validate_and_set_parent_configs
+yb3-1  |     self.configs = self.handle_config_files(args, conf_dir, self.conf_file, base_dir)
+yb3-1  |                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yb3-1  |   File "/home/yugabyte/bin/yugabyted", line 8336, in handle_config_files
+yb3-1  |     os.makedirs(conf_dir)
+yb3-1  |     ~~~~~~~~~~~^^^^^^^^^^
+yb3-1  |   File "<frozen os>", line 228, in makedirs
+yb3-1  | PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'

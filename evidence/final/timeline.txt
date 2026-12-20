@@ -1,0 +1,13 @@
+[2026-12-21 03:36:26 +0500] Setting RUN_ID=CWFB-LESBAY-FINAL01 (endterm run used CWFB-IVANOV-RUN01)
+[2026-12-21 03:36:27 +0500] Starting yb2 and yb3
+[2026-12-21 03:41:38 +0500] RF is not 3 yet -> modify_placement_info cloud1.datacenter1.rack1 3
+[2026-12-21 03:41:38 +0500] Waiting for the load balancer to finish re-replicating tablets
+[2026-12-21 03:41:39 +0500] Recreating api + both workers with the multi-host DATABASE_URL
+[2026-12-21 03:50:06 +0500] Starting yb2 and yb3
+[2026-12-21 03:50:06 +0500] Waiting for the load balancer to finish re-replicating tablets
+[2026-12-21 03:50:07 +0500] Recreating api + both workers with the multi-host DATABASE_URL
+[2026-12-21 03:53:00 +0500] transfer=RECEIPT_PENDING receipt=PENDING
+[2026-12-21 03:53:01 +0500] transfer=RECEIPT_READY receipt=BACKED_UP
+[2026-12-21 03:58:00 +0500] firing both requests now
+[2026-12-21 03:58:01 +0500] firing both requests now
+[2026-12-21 03:58:01 +0500] firing both requests now

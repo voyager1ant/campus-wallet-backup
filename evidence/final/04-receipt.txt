@@ -1,0 +1,59 @@
+
+================ B4 start 2026-12-21 04:00:15 +0500  transfer=84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 receipt_file=1f678711-0c55-4fcb-9333-0c4c773241c3 ================
+
+================ catalogue ================
+{
+    "file": {
+        "file_id": "1f678711-0c55-4fcb-9333-0c4c773241c3",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "wallet-service",
+        "original_name": "receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json",
+        "file_kind": "RECEIPT",
+        "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+        "sha256": "7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218",
+        "size_bytes": 498,
+        "status": "BACKED_UP"
+    },
+    "backup_job": {
+        "status": "VERIFIED",
+        "worker_id": "worker-1",
+        "attempts": 1,
+        "last_error": null
+    }
+}
+
+================ sha256 ================
+catalogue: 7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218
+7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218  /Users/user/campus-wallet-backup/evidence/final/receipt-original.json
+7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218  /Users/user/campus-wallet-backup/evidence/final/receipt-backup.json
+all three equal: yes
+
+================ receipt content ================
+{
+  "amount": "25.00",
+  "from_account": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+  "ledger": [
+    {
+      "account_id": "3247f614-764f-410b-97db-d4cdb852de9a",
+      "amount": "25.00",
+      "direction": "CREDIT"
+    },
+    {
+      "account_id": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+      "amount": "25.00",
+      "direction": "DEBIT"
+    }
+  ],
+  "run_id": "CWFB-LESBAY-FINAL01",
+  "to_account": "3247f614-764f-410b-97db-d4cdb852de9a",
+  "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6"
+}
+run_id=CWFB-LESBAY-FINAL01 amount=25.00 ledger=['CREDIT', 'DEBIT'] -> OK
+
+================ objects in MinIO (AWS CLI, S3 API) ================
+2026-12-21 03:53:00        498 84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json
+2026-12-21 03:53:00        498 backups/CWFB-LESBAY-FINAL01/1f678711-0c55-4fcb-9333-0c4c773241c3/receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json
+
+================ determinism: rebuild the receipt from the database and hash it again ================
+rebuilt=7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218 stored=7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218 identical=True
+>> SUMMARY: B4: receipt original/backup/catalogue sha256 equal=yes (7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218); content run_id=CWFB-LESBAY-FINAL01 amount=25.00 ledger=['CREDIT', 'DEBIT'] -> OK; regenerated rebuilt=7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218 stored=7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218 identical=True

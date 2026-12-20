@@ -1,0 +1,19 @@
+{
+    "file": {
+        "file_id": "1f678711-0c55-4fcb-9333-0c4c773241c3",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "wallet-service",
+        "original_name": "receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json",
+        "file_kind": "RECEIPT",
+        "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+        "sha256": "7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218",
+        "size_bytes": 498,
+        "status": "BACKED_UP"
+    },
+    "backup_job": {
+        "status": "VERIFIED",
+        "worker_id": "worker-1",
+        "attempts": 1,
+        "last_error": null
+    }
+}

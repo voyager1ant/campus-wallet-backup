@@ -1,0 +1,97 @@
+
+================ B2 start 2026-12-21 03:52:59 +0500 ================
+SENDER_ID=f8356824-eb6c-4d11-be15-7e9fff9385f6
+RECEIVER_ID=3247f614-764f-410b-97db-d4cdb852de9a
+
+================ balances BEFORE ================
+Alice-CWFB-LESBAY-FINAL01                          1000.00  f8356824-eb6c-4d11-be15-7e9fff9385f6
+Bob-CWFB-LESBAY-FINAL01                             100.00  3247f614-764f-410b-97db-d4cdb852de9a
+
+================ POST /transfers  Idempotency-Key: pay-CWFB-LESBAY-FINAL01-001  amount 25.00 ================
+HTTP 201
+{
+    "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+    "run_id": "CWFB-LESBAY-FINAL01",
+    "idempotency_key": "pay-CWFB-LESBAY-FINAL01-001",
+    "from_account": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+    "to_account": "3247f614-764f-410b-97db-d4cdb852de9a",
+    "amount": "25.00",
+    "status": "RECEIPT_PENDING",
+    "receipt": {
+        "file_id": "1f678711-0c55-4fcb-9333-0c4c773241c3",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "wallet-service",
+        "original_name": "receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json",
+        "file_kind": "RECEIPT",
+        "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+        "sha256": null,
+        "size_bytes": null,
+        "status": "PENDING"
+    }
+}
+
+================ receipt lifecycle (polling every second) ================
+[2026-12-21 03:53:00 +0500] transfer=RECEIPT_PENDING receipt=PENDING
+[2026-12-21 03:53:01 +0500] transfer=RECEIPT_READY receipt=BACKED_UP
+
+================ balances AFTER ================
+Alice-CWFB-LESBAY-FINAL01                           975.00  f8356824-eb6c-4d11-be15-7e9fff9385f6
+Bob-CWFB-LESBAY-FINAL01                             125.00  3247f614-764f-410b-97db-d4cdb852de9a
+
+================ GET /ledger/84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 ================
+[
+    {
+        "entry_id": "138cae5b-80d5-4678-8973-ccd6011ed992",
+        "account_id": "3247f614-764f-410b-97db-d4cdb852de9a",
+        "direction": "CREDIT",
+        "amount": "25.00"
+    },
+    {
+        "entry_id": "a5fe3bd9-afba-4506-b92e-8eeba4b636a7",
+        "account_id": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+        "direction": "DEBIT",
+        "amount": "25.00"
+    }
+]
+
+================ GET /transfers/84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 ================
+{
+    "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+    "run_id": "CWFB-LESBAY-FINAL01",
+    "idempotency_key": "pay-CWFB-LESBAY-FINAL01-001",
+    "from_account": "f8356824-eb6c-4d11-be15-7e9fff9385f6",
+    "to_account": "3247f614-764f-410b-97db-d4cdb852de9a",
+    "amount": "25.00",
+    "status": "RECEIPT_READY",
+    "receipt": {
+        "file_id": "1f678711-0c55-4fcb-9333-0c4c773241c3",
+        "run_id": "CWFB-LESBAY-FINAL01",
+        "owner_name": "wallet-service",
+        "original_name": "receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json",
+        "file_kind": "RECEIPT",
+        "transfer_id": "84139fd6-3fc5-4bdb-ae06-04858d3fc1f6",
+        "sha256": "7f5b529250aef0e09140d25638358fd021df58428241c78bbff7122677096218",
+        "size_bytes": 498,
+        "status": "BACKED_UP"
+    }
+}
+
+================ SQL: one transfer row, two ledger rows, one receipt row (same transaction) ================
+             transfer_id              |       idempotency_key       | amount |    status     
+--------------------------------------+-----------------------------+--------+---------------
+ 84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 | pay-CWFB-LESBAY-FINAL01-001 |  25.00 | RECEIPT_READY
+(1 row)
+
+ direction |              account_id              | amount 
+-----------+--------------------------------------+--------
+ CREDIT    | 3247f614-764f-410b-97db-d4cdb852de9a |  25.00
+ DEBIT     | f8356824-eb6c-4d11-be15-7e9fff9385f6 |  25.00
+(2 rows)
+
+               file_id                | file_kind |  status   |                                   original_key                                   |                                                     backup_key                                                     
+--------------------------------------+-----------+-----------+----------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------
+ 1f678711-0c55-4fcb-9333-0c4c773241c3 | RECEIPT   | BACKED_UP | originals/CWFB-LESBAY-FINAL01/receipts/84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json | backups/CWFB-LESBAY-FINAL01/1f678711-0c55-4fcb-9333-0c4c773241c3/receipt-84139fd6-3fc5-4bdb-ae06-04858d3fc1f6.json
+(1 row)
+
+Alice 1000.00 -> 975.00, Bob 100.00 -> 125.00: OK (exactly 25.00 moved)
+>> SUMMARY: B2: transfer 84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 HTTP 201; Alice 1000.00 -> 975.00, Bob 100.00 -> 125.00: OK (exactly 25.00 moved); ledger entries: 2 ['CREDIT', 'DEBIT']; transfer/receipt status: RECEIPT_READY BACKED_UP
