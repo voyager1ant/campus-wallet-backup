@@ -1,4 +1,6 @@
-# Final run summary (CWFB-IVANOV-RUN01)
+# Final run summary (CWFB-LESBAY-FINAL01)
+
+Note: the first B1 line (ALIVE=1) is the failed first attempt: yb2/yb3 could not write to their new volumes (PermissionError, see yb2-log.txt). Fixed by chown of the volumes to the image user, then B1 was re-run (ALIVE=3).
 - [03:42:22] B1: cluster tservers ALIVE=1, RF="numReplicas":3, health={"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
 - [03:50:10] B1: cluster tservers ALIVE=3, RF="numReplicas":3, health={"status":"ok","run_id":"CWFB-LESBAY-FINAL01"}
 - [03:53:02] B2: transfer 84139fd6-3fc5-4bdb-ae06-04858d3fc1f6 HTTP 201; Alice 1000.00 -> 975.00, Bob 100.00 -> 125.00: OK (exactly 25.00 moved); ledger entries: 2 ['CREDIT', 'DEBIT']; transfer/receipt status: RECEIPT_READY BACKED_UP

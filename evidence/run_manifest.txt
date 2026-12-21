@@ -1,8 +1,8 @@
 Student name / student ID: Zhanbolat Lesbay / S23068041
 RUN_ID: CWFB-LESBAY-FINAL01   (endterm pre-defense run: CWFB-IVANOV-RUN01)
 Git repository: https://github.com/voyager1ant/campus-wallet-backup.git
-Final commit hash: c641b995a8f9a0f9cf055d150279d86b6f3ad23b
-Final-release tag: c641b99
+Code commit tested and deployed (B8): c641b995a8f9a0f9cf055d150279d86b6f3ad23b
+Final-release tag: final-release (moved to the evidence commit after B9; code identical to c641b99)
 Endterm tag: endterm-pre-defense (7710bb9)
 Host machine (OS, CPU, RAM): macOS 27.2.1, Apple M1, 16 GB
 Docker / Docker Compose version: 29.10.2 / 5.8.1

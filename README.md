@@ -169,3 +169,18 @@ all application logic is in `app/`.
    prevents a second posting. After the retry the loser sees the new balance and gets 409.
 3. **New test** `test_concurrent_last_balance_cannot_overdraw`: two different keys race
    for 80.00 out of 100.00; exactly one 201 and one 409, final balance 20.00.
+
+## Known issue: new YugabyteDB volumes and file ownership
+
+On the first run of B1, `yb2` and `yb3` restarted in a loop with
+`PermissionError: [Errno 13] Permission denied: '/home/yugabyte/yb_data/conf'`
+(`evidence/final/yb2-log.txt`): the new named volumes were owned by root, while the image runs as a
+non-root user. Fix used in the final run (once, before `docker compose --profile cluster start yb2 yb3`):
+
+```bash
+IMG=yugabytedb/yugabyte:2026.1.3.2-b1
+U=$(docker run --rm --entrypoint id $IMG -u); G=$(docker run --rm --entrypoint id $IMG -g)
+for v in yb2-data yb3-data; do
+  docker run --rm --user 0 --entrypoint chown -v campus-wallet-backup_$v:/d $IMG -R "$U:$G" /d
+done
+```
